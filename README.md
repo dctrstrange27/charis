@@ -1,5 +1,7 @@
 # Charis on the Go
 
+**Live site: https://dctrstrange27.github.io/charis/**
+
 Website for Charis on the Go, an acoustic worship busking ministry from GSM Bagong Silang Church, Caloocan North. _Charis_ is Greek for grace.
 
 Built with Vite, React, TypeScript, TanStack Router and Tailwind CSS, using [Bun](https://bun.sh).

@@ -1,0 +1,196 @@
+@layer components {
+    .hero {
+        background: var(--vine);
+        color: var(--cream);
+    }
+    .hero-in {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        grid-template-areas: 'txt defn' 'acts defn';
+        gap: clamp(18px, 2.6vw, 36px) clamp(24px, 4vw, 64px);
+        align-items: start;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: clamp(20px, 4vw, 48px) max(5vw, 16px) 8px;
+    }
+    .hero h1 {
+        font-size: clamp(72px, 11vw, 148px);
+        line-height: 0.95;
+        letter-spacing: -0.035em;
+    }
+    .hero h1 span {
+        display: block;
+        font-size: 0.42em;
+        line-height: 1.1;
+        letter-spacing: -0.015em;
+        margin-top: 0.12em;
+    }
+    .h-txt {
+        grid-area: txt;
+    }
+    .h-acts {
+        grid-area: acts;
+        align-self: end;
+    }
+    .hero .lede {
+        color: #d4e2d6;
+    }
+    /* the dictionary entry for charis */
+    .defn {
+        grid-area: defn;
+        align-self: center;
+        background: light-dark(#f5f1e6, #ebe4d1);
+        color: #1b2a20;
+        border-radius: 20px;
+        padding: clamp(20px, 2.4vw, 30px);
+        box-shadow: 0 2px 0 #00000026;
+    }
+    .defn p {
+        margin: 0;
+    }
+    .hw {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 16px;
+    }
+    .hw span {
+        font-style: normal;
+        font-weight: 500;
+        font-size: clamp(40px, 4.4vw, 56px);
+        line-height: 1;
+        font-family: Georgia, 'Times New Roman', serif;
+        color: #b8233a;
+    }
+    .hw b {
+        font-style: normal;
+        font-weight: 650;
+        font-size: clamp(26px, 2.6vw, 32px);
+        line-height: 1;
+        font-family: Fraunces, Georgia, serif;
+        font-variation-settings: 'SOFT' 100;
+    }
+    .defn .pr {
+        margin-top: 8px;
+        font-size: 15px;
+        color: #4b5c51;
+    }
+    .pr i {
+        font-style: normal;
+        font-weight: 800;
+        color: #1b2a20;
+    }
+    .defn ol {
+        list-style: none;
+        counter-reset: s;
+        margin: 16px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+    }
+    .defn li {
+        counter-increment: s;
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        font-size: 17px;
+        line-height: 1.45;
+    }
+    .defn li::before {
+        content: counter(s);
+        font-style: normal;
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 1.2;
+        font-family: Fraunces, Georgia, serif;
+        color: #b8233a;
+    }
+    .defn .kin {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid #1b2a2026;
+        font-size: 15px;
+        color: #4b5c51;
+    }
+    .kin i {
+        color: #1b2a20;
+    }
+    .verse {
+        margin: 0;
+    }
+    .verse p {
+        font-style: normal;
+        font-weight: 500;
+        font-size: clamp(22px, 2.2vw, 28px);
+        line-height: 1.25;
+        font-family: Fraunces, serif;
+        color: #fff;
+        font-variation-settings: 'SOFT' 100;
+        margin: 0;
+    }
+    .verse cite {
+        display: block;
+        margin-top: 6px;
+        font-style: normal;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--honey);
+    }
+    .hero .acts .btn.main {
+        background: #c42b3b;
+        color: #fff;
+    }
+    .scene {
+        height: clamp(220px, 30vw, 380px);
+        margin-top: 20px;
+    }
+    .scene svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+    /* phone: name, scene, definition, then the verse and buttons */
+    @media (max-width: 760px) {
+        .hero {
+            display: flex;
+            flex-direction: column;
+        }
+        .hero-in {
+            display: contents;
+        }
+        .hero-in > div {
+            padding-inline: max(5vw, 16px);
+        }
+        .hero-in > div:first-child {
+            order: 1;
+            padding-top: 8px;
+        }
+        .scene {
+            order: 2;
+            margin-top: 18px;
+        }
+        .defn {
+            order: 3;
+            margin: 24px max(5vw, 16px) 0;
+        }
+        .hero-in > div:last-child {
+            order: 4;
+            padding-block: 24px 36px;
+        }
+    }
+    @media (max-width: 600px) {
+        .hero .lede {
+            font-size: 18px;
+        }
+        .verse p {
+            font-size: 23px;
+        }
+    }
+    @media (max-width: 480px) {
+        .hero h1 {
+            font-size: clamp(60px, 19vw, 84px);
+        }
+        .scene {
+            height: 240px;
+        }
+    }
+}

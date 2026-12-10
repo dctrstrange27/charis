@@ -1,0 +1,127 @@
+/* VOICE warm, humble, prayerful, welcoming
+   IDEA Charis, grace: a café corner set up for a free acoustic worship set
+   COLOUR vine green ground, white pages, coffee-cherry red accent, honey window light
+   TYPE Fraunces soft display + Nunito Sans */
+@import 'tailwindcss';
+/* the old single-file page has no classes Tailwind needs */
+@source not '../../prototype';
+
+:root {
+    color-scheme: light dark;
+    --bg: light-dark(#ffffff, #0d1611);
+    --ink: light-dark(#14221a, #e4ede6);
+    --soft: light-dark(#4b5c51, #a7b8ad);
+    --panel: light-dark(#f1f6f0, #14211a);
+    --line: light-dark(#d3ddd4, #2a3b31);
+    --vine: light-dark(#1d4a32, #123020);
+    --leaf: light-dark(#2f6d36, #8cc47a);
+    --cherry: light-dark(#b8233a, #f07386);
+    --onc: light-dark(#ffffff, #1b080c);
+    --cream: #f5f1e6;
+    --honey: #f3c56b;
+}
+:root[data-theme='light'] {
+    color-scheme: light;
+}
+:root[data-theme='dark'] {
+    color-scheme: dark;
+}
+
+/* Tailwind utilities for the same colours and fonts: bg-vine, text-leaf, font-soft... */
+@theme inline {
+    --color-bg: var(--bg);
+    --color-ink: var(--ink);
+    --color-soft: var(--soft);
+    --color-panel: var(--panel);
+    --color-line: var(--line);
+    --color-vine: var(--vine);
+    --color-leaf: var(--leaf);
+    --color-cherry: var(--cherry);
+    --color-onc: var(--onc);
+    --color-cream: var(--cream);
+    --color-honey: var(--honey);
+    --font-sans: 'Nunito Sans', system-ui, sans-serif;
+    --font-soft: Fraunces, Georgia, serif;
+}
+
+@layer base {
+    * {
+        min-width: 0;
+    }
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 16px;
+    }
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-style: normal;
+        font-weight: normal;
+        font-size: 17px;
+        line-height: 1.6;
+        font-family: 'Nunito Sans', system-ui, sans-serif;
+        overflow-x: clip;
+    }
+    h1,
+    h2,
+    h3 {
+        font-family: Fraunces, Georgia, serif;
+        font-variation-settings: 'SOFT' 100;
+        font-weight: 650;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+        margin: 0;
+    }
+    h2 {
+        font-size: clamp(32px, 4.4vw, 48px);
+    }
+    h3 {
+        font-size: 22px;
+        letter-spacing: -0.01em;
+    }
+    p {
+        margin: 0 0 0.9em;
+    }
+    a {
+        color: inherit;
+        text-decoration: underline;
+        overflow-wrap: anywhere;
+    }
+    :focus-visible {
+        outline: 3px solid var(--honey);
+        outline-offset: 3px;
+    }
+    input[type='search'],
+    input[type='text'],
+    input[type='tel'],
+    select,
+    textarea {
+        font-style: normal;
+        font-weight: normal;
+        font-size: 16px;
+        line-height: normal;
+        font-family: 'Nunito Sans', sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 11px 14px;
+        min-height: 46px;
+        width: 100%;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+    @media (max-width: 600px) {
+        h2 {
+            font-size: 32px;
+        }
+        h3 {
+            font-size: 20px;
+        }
+    }
+}

@@ -1,0 +1,47 @@
+@layer components {
+    .pray {
+        background: var(--vine);
+        color: var(--cream);
+    }
+    .pray .lede {
+        color: #d4e2d6;
+    }
+    .big {
+        font-style: normal;
+        font-weight: 600;
+        font-size: clamp(26px, 3.4vw, 40px);
+        line-height: 1.15;
+        font-family: Fraunces, serif;
+        font-variation-settings: 'SOFT' 100;
+        margin: 0 0 18px;
+        color: #fff;
+    }
+    .points {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+    }
+    .points li {
+        display: grid;
+        grid-template-columns: 26px minmax(0, 1fr);
+        gap: 10px;
+        padding: 14px 16px;
+        background: #ffffff10;
+        border-radius: 14px;
+    }
+    .points small {
+        display: block;
+        color: #cfe0d1;
+        font-size: 15px;
+    }
+    @media (max-width: 600px) {
+        .pray .lede {
+            font-size: 18px;
+        }
+        .points small {
+            font-size: 16px;
+        }
+    }
+}

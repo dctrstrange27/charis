@@ -1,0 +1,97 @@
+/* Shared building blocks. Kept in the components layer so Tailwind utilities can still override them. */
+@layer components {
+    .band {
+        padding-block: clamp(40px, 6vw, 88px);
+        padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+        padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+    }
+    .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+    }
+    .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 80px);
+        align-items: start;
+    }
+    .lede {
+        font-size: clamp(17px, 1.6vw, 20px);
+        color: var(--soft);
+        max-width: 62ch;
+        margin-top: 14px;
+    }
+    .note {
+        font-size: 15px;
+        color: var(--soft);
+    }
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-style: normal;
+        font-weight: 800;
+        font-size: 16px;
+        line-height: 1.2;
+        font-family: 'Nunito Sans', sans-serif;
+        text-decoration: none;
+        border: 2px solid transparent;
+        cursor: pointer;
+    }
+    .btn.main {
+        background: var(--cherry);
+        color: var(--onc);
+    }
+    .btn.main:hover {
+        filter: brightness(1.08);
+    }
+    .btn.ghost {
+        border-color: currentColor;
+        background: transparent;
+        color: inherit;
+    }
+    .btn.ghost:hover {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+    .acts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+    }
+    .tick {
+        width: 22px;
+        height: 22px;
+        margin-top: 3px;
+    }
+    .empty {
+        padding: 22px;
+        border: 1.5px dashed var(--line);
+        border-radius: 14px;
+        color: var(--soft);
+        text-align: center;
+    }
+    @media (max-width: 760px) {
+        .two {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .acts .btn {
+            flex: 1 1 auto;
+        }
+    }
+    @media (max-width: 600px) {
+        .band {
+            padding-block: 40px;
+        }
+        .lede {
+            font-size: 18px;
+        }
+        .note {
+            font-size: 16px;
+        }
+    }
+}

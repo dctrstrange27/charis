@@ -1,0 +1,113 @@
+@layer components {
+    .dt {
+        background: light-dark(#fcf0d4, #1d1a11);
+    }
+    .dt .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        grid-template-areas: 'head board' 'pic board';
+        gap: 24px clamp(28px, 5vw, 72px);
+        align-items: start;
+    }
+    .dt-head {
+        grid-area: head;
+    }
+    .stall {
+        grid-area: pic;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #f8dc9c;
+    }
+    .stall svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    .board {
+        grid-area: board;
+        background: var(--vine);
+        color: var(--cream);
+        border-radius: 20px;
+        padding: clamp(20px, 3vw, 30px);
+        border: 6px solid light-dark(#6b4128, #4a2c18);
+    }
+    .board h3 {
+        color: var(--honey);
+        font-size: 26px;
+    }
+    .board > p {
+        color: #cfe0d1;
+        font-size: 15px;
+        margin: 6px 0 0;
+    }
+    .items {
+        list-style: none;
+        margin: 14px 0 0;
+        padding: 0;
+    }
+    .items li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 16px;
+        padding: 14px 0;
+        border-bottom: 1px dashed #ffffff33;
+    }
+    .items b {
+        font-style: normal;
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 1.2;
+        font-family: Fraunces, serif;
+        font-variation-settings: 'SOFT' 100;
+        color: #fff;
+    }
+    .items small {
+        grid-column: 1;
+        color: #cfe0d1;
+        font-size: 15px;
+    }
+    .items em {
+        grid-row: 1 / span 2;
+        grid-column: 2;
+        align-self: center;
+        font-style: normal;
+        font-weight: 700;
+        font-size: 18px;
+        line-height: normal;
+        font-family: Fraunces, serif;
+        font-style: normal;
+        color: var(--honey);
+        white-space: nowrap;
+    }
+    .next {
+        margin-top: 18px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: #00000026;
+    }
+    .next b {
+        color: var(--honey);
+    }
+    .board .acts .btn.main {
+        background: #c42b3b;
+        color: #fff;
+    }
+    .board .btn.ghost {
+        color: #fff;
+    }
+    @media (max-width: 760px) {
+        .dt .wrap {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas: 'head' 'pic' 'board';
+        }
+    }
+    @media (max-width: 600px) {
+        .items small,
+        .board > p {
+            font-size: 16px;
+        }
+        .items b {
+            font-size: 21px;
+        }
+    }
+}

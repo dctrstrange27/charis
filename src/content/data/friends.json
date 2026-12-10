@@ -1,0 +1,100 @@
+[
+    {
+        "name": "Em",
+        "seat": "Em",
+        "shirt": "#c42b3b",
+        "tags": ["Creativity", "Photography", "Leadership"],
+        "about": "One of our best kuyas. Great at creative work, coordination, photography and leadership."
+    },
+    {
+        "name": "Rafael",
+        "seat": "Raf",
+        "shirt": "#f3c56b",
+        "tags": ["Cooking", "Support"],
+        "about": "Good at cooking. A sweet kuya who is super supportive and loves Ate Kath so much."
+    },
+    {
+        "name": "Camille",
+        "seat": "Camille",
+        "shirt": "#8cc47a",
+        "tags": ["Stewardship", "Leadership"],
+        "about": "Good at stewarding. A sweet leader, beautiful inside and out. She started our group chat."
+    },
+    {
+        "name": "Monica",
+        "seat": "Ikai",
+        "shirt": "#e0566a",
+        "tags": ["Creative arts"],
+        "about": "Good at every kind of creativity. Cute and smart, she's a little princess of God."
+    },
+    {
+        "name": "Kath",
+        "seat": "Kath",
+        "shirt": "#f5f1e6",
+        "tags": ["Singing", "Support"],
+        "about": "Our pretty ate, always full of support and good at singing. She loves Kuya Rafael so much."
+    },
+    {
+        "name": "Kai",
+        "seat": "Kai",
+        "shirt": "#d97c4f",
+        "tags": ["Singing", "Kindness", "Reliability"],
+        "about": "The most reliable ate of all time: super sweet and caring, with a sweet singing voice too."
+    },
+    {
+        "name": "Jovenil",
+        "seat": "Jov",
+        "shirt": "#5fa05a",
+        "tags": ["Cooking", "Humor"],
+        "about": "Good at cooking and always supportive. Our best kwela: his laugh creates good moments and a good vibe."
+    },
+    {
+        "name": "Lawrence",
+        "seat": "Renz",
+        "shirt": "#c42b3b",
+        "tags": ["Vocals", "Worship leading"],
+        "about": "Has an amazing voice. Our sweet little brother in Christ."
+    },
+    {
+        "name": "Gyan",
+        "seat": "Gyan",
+        "shirt": "#f3c56b",
+        "tags": ["Reliability", "Fitness"],
+        "about": "The humble, gentle giant of the group. A reliable brother who loves the gym."
+    },
+    {
+        "name": "Jayron",
+        "seat": "Jay",
+        "shirt": "#8cc47a",
+        "tags": ["Basketball", "Sports"],
+        "about": "A very humble person who loves Jesus so much. Sporty and really good at basketball."
+    },
+    {
+        "name": "Kenneth",
+        "seat": "Neth",
+        "shirt": "#e0566a",
+        "tags": ["Sports", "Humor"],
+        "about": "Good at sports, and kwela too. His presence always brings a good atmosphere."
+    },
+    {
+        "name": "Yuken",
+        "seat": "Yuken",
+        "shirt": "#f5f1e6",
+        "tags": ["Support", "Service"],
+        "about": "Supportive and reliable, kind and always willing to help."
+    },
+    {
+        "name": "Jade",
+        "seat": "Jade",
+        "shirt": "#d97c4f",
+        "tags": ["Creativity"],
+        "about": "Has a hidden creative talent. Ate Camille's sweet younger sister; the two of them love protecting each other's peace."
+    },
+    {
+        "name": "Rojan",
+        "seat": "Rojan",
+        "shirt": "#5fa05a",
+        "tags": ["Guitar", "Reliability"],
+        "about": "The quiet, reliable one in the group. He loves his friends in C4 so much."
+    }
+]

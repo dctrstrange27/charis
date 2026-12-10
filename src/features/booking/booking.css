@@ -1,0 +1,95 @@
+@layer components {
+    .form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 18px;
+    }
+    .form .full {
+        grid-column: 1 / -1;
+    }
+    label.f {
+        display: grid;
+        gap: 6px;
+        font-weight: 700;
+        font-size: 15px;
+    }
+    .check {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 15px;
+        min-height: 44px;
+    }
+    .check input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--leaf);
+    }
+    .chosen {
+        font-size: 15px;
+        color: var(--soft);
+    }
+    .msg {
+        position: sticky;
+        top: 16px;
+        background: var(--vine);
+        color: var(--cream);
+        border-radius: 20px;
+        padding: 22px;
+    }
+    .msg h3 {
+        color: #fff;
+    }
+    .msg pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 15px;
+        line-height: 1.55;
+        font-family: 'Nunito Sans', sans-serif;
+        background: #00000026;
+        border-radius: 12px;
+        padding: 16px;
+        margin: 14px 0;
+        max-height: 420px;
+        overflow: auto;
+    }
+    .msg .acts {
+        margin-top: 0;
+    }
+    .msg .btn.ghost {
+        color: #fff;
+    }
+    .msg small {
+        display: block;
+        margin-top: 12px;
+        color: #cfe0d1;
+        font-size: 14px;
+    }
+    @media (max-width: 760px) {
+        .msg {
+            position: static;
+        }
+    }
+    @media (max-width: 600px) {
+        .form {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .msg {
+            padding: 18px;
+            border-radius: 16px;
+        }
+        .msg pre {
+            max-height: none;
+            font-size: 16px;
+        }
+        label.f,
+        .check,
+        .chosen,
+        .msg small {
+            font-size: 16px;
+        }
+    }
+}

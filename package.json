@@ -1,0 +1,46 @@
+{
+    "name": "charis-on-the-go",
+    "version": "0.0.1",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit",
+        "el": "eslint .",
+        "fw": "prettier . -w",
+        "fc": "prettier . -c",
+        "precheck": "bun fw && bun run el && bun run typecheck && bun run test && bun run build",
+        "precheck:ci": "bun run fc && bun run el && bun run typecheck && bun run test && bun run build"
+    },
+    "dependencies": {
+        "@tanstack/react-router": "^1.170.16",
+        "clsx": "^2.1.1",
+        "react": "^19.2.7",
+        "react-dom": "^19.2.7",
+        "tailwind-merge": "^3.6.0"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.8.0",
+        "@tailwindcss/vite": "^4.3.0",
+        "@tanstack/router-plugin": "^1.168.18",
+        "@testing-library/react": "16.3.0",
+        "@types/node": "^26.6.4",
+        "@types/react": "^19.0.0",
+        "@types/react-dom": "^19.0.0",
+        "@vitejs/plugin-react": "^6.0.0",
+        "@vitest/coverage-v8": "~4.1.0",
+        "eslint": "^9.8.0",
+        "eslint-config-prettier": "^10.0.0",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "jsdom": "~22.1.0",
+        "prettier": "^3.8.1",
+        "tailwindcss": "^4.3.0",
+        "typescript": "~5.9.2",
+        "typescript-eslint": "^8.40.0",
+        "vite": "^8.0.0",
+        "vitest": "~4.1.0"
+    }
+}

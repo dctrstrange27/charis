@@ -1,0 +1,5 @@
+dist
+node_modules
+bun.lock
+prototype
+src/app/routeTree.gen.ts

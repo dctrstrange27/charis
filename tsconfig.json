@@ -1,0 +1,27 @@
+{
+    "compilerOptions": {
+        "target": "es2022",
+        "lib": ["es2022", "dom", "dom.iterable"],
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "jsx": "react-jsx",
+        "types": ["vite/client", "node"],
+        "strict": true,
+        "noUnusedLocals": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitOverride": true,
+        "isolatedModules": true,
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "noEmit": true,
+        "paths": {
+            "@charis/content": ["./src/content/index.ts"],
+            "@charis/features": ["./src/features/index.ts"],
+            "@charis/shared/ui": ["./src/shared/ui/index.ts"],
+            "@charis/shared/utils": ["./src/shared/utils/index.ts"]
+        }
+    },
+    "include": ["src", "vite.config.ts"]
+}

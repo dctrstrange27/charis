@@ -1,0 +1,124 @@
+@layer components {
+    .songs {
+        background: var(--panel);
+    }
+    .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin: 24px 0 16px;
+    }
+    .chip {
+        min-height: 44px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1.5px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        font-style: normal;
+        font-weight: 700;
+        font-size: 15px;
+        line-height: normal;
+        font-family: 'Nunito Sans', sans-serif;
+        cursor: pointer;
+    }
+    .chip[aria-pressed='true'] {
+        background: var(--vine);
+        border-color: var(--vine);
+        color: #fff;
+    }
+    .tools input {
+        flex: 1 1 220px;
+        width: auto;
+    }
+    .picks {
+        margin-left: auto;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+    .list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .song {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--bg);
+        border: 1.5px solid var(--line);
+        cursor: pointer;
+        min-height: 56px;
+    }
+    .song:has(input:checked) {
+        border-color: var(--cherry);
+        background: color-mix(in srgb, var(--cherry) 9%, var(--bg));
+    }
+    .song:has(input:disabled) {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+    .song input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--cherry);
+    }
+    .song small {
+        display: block;
+        color: var(--soft);
+        font-size: 14px;
+    }
+    .tag {
+        font-size: 13px;
+        font-weight: 800;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--leaf);
+        white-space: nowrap;
+    }
+    .tag.f,
+    .tag.o {
+        color: light-dark(#8a5a00, #f3c56b);
+    }
+    .draft {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 14px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: light-dark(#fff4d6, #3a2f10);
+        color: light-dark(#6b4a00, #f3d58b);
+    }
+    @media (max-width: 600px) {
+        .list {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .tools input {
+            flex-basis: 100%;
+            order: -1;
+        }
+        .picks {
+            margin-left: 0;
+            width: 100%;
+        }
+        .chip {
+            flex: 1 1 auto;
+            padding-inline: 10px;
+        }
+        .song small {
+            font-size: 16px;
+        }
+        .tag,
+        .draft {
+            font-size: 14px;
+        }
+    }
+}

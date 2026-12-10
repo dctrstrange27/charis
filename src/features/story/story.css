@@ -1,0 +1,70 @@
+@layer components {
+    .story p {
+        max-width: 62ch;
+    }
+    .story a {
+        color: var(--leaf);
+        font-weight: 700;
+    }
+    .ask {
+        font-style: normal;
+        font-weight: 600;
+        font-size: clamp(24px, 2.6vw, 30px);
+        line-height: 1.2;
+        font-family: Fraunces, serif;
+        font-variation-settings: 'SOFT' 100;
+        color: var(--leaf);
+        margin: 22px 0;
+    }
+    .verses {
+        display: grid;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .verses li {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+    }
+    .verses li:first-child {
+        padding-top: 6px;
+    }
+    .verses q {
+        font-style: normal;
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 1.45;
+        font-family: Fraunces, serif;
+        font-variation-settings: 'SOFT' 100;
+        quotes: '“' '”';
+    }
+    .verses span {
+        display: block;
+        margin-top: 6px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--leaf);
+    }
+    .why {
+        margin-top: 28px;
+        padding: 24px;
+        background: var(--vine);
+        color: var(--cream);
+        border-radius: 20px;
+    }
+    .why h3 {
+        color: var(--honey);
+    }
+    .why p {
+        margin: 10px 0 0;
+        color: #d4e2d6;
+    }
+    @media (max-width: 600px) {
+        .verses q {
+            font-size: 18px;
+        }
+        .ask {
+            margin: 16px 0;
+        }
+    }
+}

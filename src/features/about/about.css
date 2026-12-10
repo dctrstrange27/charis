@@ -1,0 +1,289 @@
+@layer components {
+    .about {
+        background: var(--panel);
+    }
+    /* C4: the table drawing stays in view while the friend cards scroll */
+    .c4 {
+        margin-top: 32px;
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+    }
+    .c4-pic {
+        position: sticky;
+        top: 16px;
+        background: var(--vine);
+        border-radius: 24px;
+        padding: clamp(14px, 2vw, 22px);
+        color: var(--cream);
+    }
+    .ring {
+        position: relative;
+        aspect-ratio: 1;
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+    .ring svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+    .seat {
+        cursor: pointer;
+    }
+    .seat:focus {
+        outline: none;
+    }
+    .seat.on .h,
+    .seat:focus-visible .h {
+        stroke: #f3c56b;
+        stroke-width: 4;
+    }
+    .c4-pic p {
+        margin: 10px 4px 0;
+        font-size: 15px;
+        color: #cfe0d1;
+        text-align: center;
+    }
+    .c4t {
+        font-size: clamp(26px, 3vw, 34px);
+    }
+    .c4s {
+        margin: 12px 0 0;
+        max-width: 62ch;
+    }
+    .c4 .note {
+        margin: 8px 0 0;
+    }
+    .friends {
+        list-style: none;
+        margin: 20px 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .friend {
+        padding: 16px;
+        border: 1.5px solid transparent;
+        border-radius: 16px;
+        background: var(--bg);
+        transition:
+            border-color 0.2s,
+            background 0.2s;
+    }
+    .friend.on {
+        border-color: var(--cherry);
+        background: var(--bg);
+    }
+    .friend h4 {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-style: normal;
+        font-weight: 650;
+        font-size: 21px;
+        line-height: 1.2;
+        font-family: Fraunces, Georgia, serif;
+        font-variation-settings: 'SOFT' 100;
+    }
+    .friend h4 i {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        flex: none;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-weight: 800;
+        font-size: 16px;
+        line-height: 1;
+        font-family: 'Nunito Sans', sans-serif;
+        font-style: normal;
+        color: #2a1a10;
+        box-shadow: inset 0 0 0 1.5px #00000026;
+    }
+    .friend p {
+        margin: 8px 0 0;
+        font-size: 15px;
+        color: var(--soft);
+    }
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+    }
+    .tags span {
+        font-size: 13px;
+        font-weight: 700;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--leaf);
+    }
+    /* cute motion: friends bob as they chat, hop with a heart when tapped; the church family sways */
+    .heart {
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .seat {
+            animation: bob 2.8s ease-in-out var(--d, 0s) infinite;
+        }
+        .seat.hop {
+            animation: hop 0.6s ease-out;
+        }
+        .heart {
+            animation: pop 1.2s ease-out forwards;
+        }
+        .fam-p {
+            animation: bob 3.2s ease-in-out var(--d, 0s) infinite;
+        }
+        .friend:hover h4 i,
+        .friend.on h4 i {
+            animation: wiggle 0.5s ease-in-out;
+        }
+    }
+    /* team cards */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: clamp(40px, 5vw, 64px);
+    }
+    .card {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .card p {
+        color: var(--soft);
+        margin: 0;
+    }
+    .icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--vine);
+        display: grid;
+        place-items: center;
+    }
+    .photo {
+        aspect-ratio: 16/10;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #1d4a32;
+        margin-top: auto;
+    }
+    .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .photo svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+    @media (min-width: 901px) {
+        .cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .cards .card:last-child {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+        }
+        .cards .card:last-child .photo {
+            aspect-ratio: auto;
+            flex: 1;
+            min-height: 160px;
+            position: relative;
+        }
+        .cards .card:last-child .photo > * {
+            position: absolute;
+            inset: 0;
+        }
+    }
+    @media (min-width: 601px) {
+        .cards .card:not(:last-child) {
+            display: grid;
+            grid-template-columns: 64px minmax(0, 1fr);
+            gap: 6px 20px;
+            align-content: start;
+        }
+        .cards .card:not(:last-child) .icon {
+            grid-row: 1 / span 2;
+        }
+    }
+    @media (max-width: 1000px) {
+        .friends {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+    @media (max-width: 900px) {
+        .cards {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .cards .card:last-child {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-rows: auto auto 1fr;
+            gap: 10px 24px;
+            align-items: start;
+        }
+        .cards .card:last-child .photo {
+            grid-column: 2;
+            grid-row: 1 / span 3;
+            margin: 0;
+        }
+    }
+    @media (max-width: 760px) {
+        .c4 {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .c4-pic {
+            position: static;
+        }
+        .friends {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    @media (max-width: 600px) {
+        .friends {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .cards {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .cards .card:last-child {
+            grid-column: auto;
+            display: flex;
+        }
+        .cards .card:last-child .photo {
+            margin-top: 6px;
+        }
+        .card p,
+        .friend p,
+        .c4-pic p {
+            font-size: 16px;
+        }
+        .tags span {
+            font-size: 14px;
+        }
+        .friend h4 {
+            font-size: 22px;
+        }
+    }
+}

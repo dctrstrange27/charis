@@ -1,0 +1,81 @@
+/* Shared keyframes. Everything that moves stops for visitors who ask for reduced motion. */
+@layer components {
+    @keyframes rise {
+        0% {
+            transform: translateY(8px);
+            opacity: 0;
+        }
+        40% {
+            opacity: 0.75;
+        }
+        100% {
+            transform: translateY(-16px);
+            opacity: 0;
+        }
+    }
+    @keyframes bob {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-3px);
+        }
+    }
+    @keyframes hop {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        35% {
+            transform: translateY(-10px);
+        }
+        65% {
+            transform: translateY(1px);
+        }
+    }
+    @keyframes pop {
+        0% {
+            transform: translateY(4px) scale(0.3);
+            opacity: 0;
+        }
+        20% {
+            transform: translateY(0) scale(1.1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-30px) scale(0.9);
+            opacity: 0;
+        }
+    }
+    @keyframes wiggle {
+        0%,
+        100% {
+            transform: rotate(0);
+        }
+        25% {
+            transform: rotate(-14deg);
+        }
+        75% {
+            transform: rotate(14deg);
+        }
+    }
+    /* steam over the coffee cups */
+    .steam {
+        transform-box: fill-box;
+        animation: rise 3.4s ease-in-out infinite;
+        opacity: 0;
+    }
+    .steam.b {
+        animation-delay: 1.3s;
+    }
+    .steam.c {
+        animation-delay: 2.2s;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .steam {
+            animation: none;
+            opacity: 0.6;
+        }
+    }
+}

@@ -1,0 +1,70 @@
+@layer components {
+    .contact .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+    }
+    .way {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+    }
+    .way b {
+        display: block;
+        font-size: 22px;
+        line-height: 1.2;
+        font-family: Fraunces, serif;
+        text-wrap: balance;
+        margin: 2px 0 6px;
+    }
+    .way .num {
+        white-space: nowrap;
+    }
+    .way a {
+        font-weight: 700;
+        color: var(--leaf);
+    }
+    .site-footer.band {
+        padding-block: 24px;
+        background: var(--vine);
+        color: #cfe0d1;
+        font-size: 14px;
+    }
+    .site-footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        justify-content: space-between;
+    }
+    @media (max-width: 900px) {
+        .contact .wrap {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .contact .wrap > div:first-child {
+            grid-column: 1 / -1;
+        }
+    }
+    @media (max-width: 600px) {
+        .contact .wrap {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .contact .wrap > div:first-child {
+            grid-column: auto;
+        }
+        .way b {
+            white-space: normal;
+            font-size: 24px;
+        }
+        .way .num {
+            white-space: nowrap;
+        }
+        .site-footer.band {
+            font-size: 15px;
+            padding-block: 24px;
+        }
+        .site-footer .wrap {
+            flex-direction: column;
+        }
+    }
+}
